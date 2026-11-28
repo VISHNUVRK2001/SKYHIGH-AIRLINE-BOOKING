@@ -1,15 +1,26 @@
 const nodemailer = require('nodemailer');
 
+const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
-    }
+    },
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 5000
 });
+
+const hasEmailConfig = () => Boolean(process.env.EMAIL_USER && process.env.EMAIL_PASS);
 
 exports.sendBookingConfirmation = async (user, booking, pdfBuffer) => {
     try {
+        if (!hasEmailConfig()) {
+            console.log('Email skipped: EMAIL_USER or EMAIL_PASS not configured.');
+            return false;
+        }
         const mailOptions = {
             from: '"SkyHigh Airlines" <skyhigh@business.com>',
             to: user.email,
@@ -22,7 +33,7 @@ exports.sendBookingConfirmation = async (user, booking, pdfBuffer) => {
                     <p><strong>Tracking ID:</strong> ${booking.trackingId}</p>
                     <p><strong>Flight:</strong> ${booking.flightDetails.flightNo} (${booking.flightDetails.from} to ${booking.flightDetails.to})</p>
                     <p><strong>Date:</strong> ${booking.selectedDate}</p>
-                    <p>You can track your booking status here: <a href="http://localhost:5173/track/${booking.trackingId}">Track Booking</a></p>
+                    <p>You can track your booking status here: <a href="${CLIENT_URL}/track/${booking.trackingId}">Track Booking</a></p>
                     <p>Please find your digital ticket attached.</p>
                     <br>
                     <p>Safe Travels,</p>

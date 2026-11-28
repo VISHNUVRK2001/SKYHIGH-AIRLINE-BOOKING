@@ -39,17 +39,16 @@ exports.createBooking = async (req, res) => {
 
         bookings.create(booking);
 
-        // Send Confirmation Email with Ticket immediately
+        // Send Confirmation Email with Ticket in background (never block HTTP response on SMTP)
         const user = users.getById(userId);
         if (user) {
-            // Generate PDF Ticket
             try {
                 const pdfBuffer = await generateTicket(booking, user);
-                // Send Email with Attachment
-                await sendBookingConfirmation(user, booking, pdfBuffer);
+                sendBookingConfirmation(user, booking, pdfBuffer).catch(emailErr => {
+                    console.error("Background email send error:", emailErr);
+                });
             } catch (emailErr) {
-                console.error("Failed to generate ticket or send email:", emailErr);
-                // Continue execution, don't fail the request just because email failed
+                console.error("Failed to generate ticket or trigger email:", emailErr);
             }
         }
 
@@ -118,15 +117,17 @@ exports.updateBookingStatus = async (req, res) => {
         if (status === 'confirmed') {
             const user = users.getById(updatedBooking.userId);
             if (user) {
-                // Generate PDF
                 const pdfBuffer = await generateTicket(updatedBooking, user);
-                // Send Email
-                await sendBookingConfirmation(user, updatedBooking, pdfBuffer);
+                sendBookingConfirmation(user, updatedBooking, pdfBuffer).catch(err => {
+                    console.error("Background confirmation email error:", err);
+                });
             }
         } else if (status === 'cancelled') {
             const user = users.getById(updatedBooking.userId);
             if (user) {
-                await sendBookingCancellation(user, updatedBooking);
+                sendBookingCancellation(user, updatedBooking).catch(err => {
+                    console.error("Background cancellation email error:", err);
+                });
             }
         }
 

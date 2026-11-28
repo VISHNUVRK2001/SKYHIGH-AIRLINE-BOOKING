@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
-import api from '../api/axios';
+import api, { API_BASE_URL } from '../api/axios';
 import { motion } from 'framer-motion';
 import { Search, Plane, Calendar, Clock, CheckCircle, XCircle, FileText, Upload, QrCode, AlertCircle, FileCheck, User } from 'lucide-react';
 import AirplaneLoader from '../components/AirplaneLoader';
@@ -188,7 +188,7 @@ const TrackBooking = () => {
 
     const downloadTicket = () => {
         if (booking) {
-            const url = `http://localhost:5000/api/bookings/ticket/${booking.id}/pdf`;
+            const url = `${API_BASE_URL}/bookings/ticket/${booking.id}/pdf`;
             window.open(url, '_blank');
         }
     };

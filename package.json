@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node server/server.js",
+    "build": "npm install && npm --prefix client install && npm --prefix client run build",
     "dev:server": "nodemon server/server.js",
     "dev:client": "npm --prefix client run dev",
     "test": "jest"

@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from 'react';
-import api from '../api/axios';
+import api, { API_BASE_URL } from '../api/axios';
 import { motion } from 'framer-motion';
 import { Plane, Calendar, Clock, CheckCircle, XCircle, FileText } from 'lucide-react';
 import AuthContext from '../context/AuthContext';
@@ -24,7 +24,7 @@ const Dashboard = () => {
     }, []);
 
     const downloadTicket = (bookingId) => {
-        const url = `http://localhost:5000/api/bookings/ticket/${bookingId}/pdf`;
+        const url = `${API_BASE_URL}/bookings/ticket/${bookingId}/pdf`;
         window.open(url, '_blank');
     };
 

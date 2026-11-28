@@ -1,0 +1,10 @@
+{
+    "ignore": [
+        "server/data/*.json",
+        "client/**"
+    ],
+    "watch": [
+        "server"
+    ],
+    "ext": "js,json"
+}

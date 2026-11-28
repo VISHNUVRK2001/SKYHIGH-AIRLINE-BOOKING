@@ -1,0 +1,12 @@
+[
+  {
+    "id": "195f9c74-6885-4819-bbd6-ec1b8b3e3b94",
+    "name": "Vishnu Radhakrishnan",
+    "email": "vishnuradhakrishnan2001@gmail.com",
+    "password": "$2b$10$/TjQibiO1bsvf8.kw35DaOnGM4pFeietXNox3/cYx68/3cx9ZNnZu",
+    "role": "user",
+    "createdAt": "2026-02-17T17:56:06.550Z",
+    "resetToken": null,
+    "resetTokenExpiry": null
+  }
+]

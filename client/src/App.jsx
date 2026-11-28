@@ -18,6 +18,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import { ToastProvider } from './context/ToastContext';
 import AirplaneLoader from './components/AirplaneLoader';
+import BackToPortfolio from './components/BackToPortfolio';
 
 const LandingPage = () => {
   const { user, loading } = useContext(AuthContext);
@@ -59,6 +60,7 @@ function App() {
                 </ProtectedRoute>
               } />
             </Routes>
+            <BackToPortfolio />
           </div>
         </AuthProvider>
       </ToastProvider>

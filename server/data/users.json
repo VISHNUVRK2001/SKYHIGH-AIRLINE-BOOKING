@@ -8,5 +8,15 @@
     "createdAt": "2026-02-17T17:56:06.550Z",
     "resetToken": null,
     "resetTokenExpiry": null
+  },
+  {
+    "id": "demo-guest-user-001",
+    "name": "Demo Guest",
+    "email": "demo@skyhigh.com",
+    "password": "$2b$10$/vCe2btWvRDCrxpQ9wT43esoqDYHPoEMAl/C2E9g1Occ1LsH0k9aq",
+    "role": "user",
+    "createdAt": "2026-11-28T10:15:00.000Z",
+    "resetToken": null,
+    "resetTokenExpiry": null
   }
 ]
